@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Scene 3 - Laboratorium Model 3D Vulkanik</title>
+    <script src="js/aframe.min.js"></script>
+    <script src="js/components.js"></script>
+</head>
+<body>
+    <a-scene>
+
+        <a-sky color="#1A0500"></a-sky>
+
+        <a-entity camera look-controls position="0 1.6 3">
+            <a-cursor fuse="true" 
+                      fuse-timeout="2000" 
+                      raycaster="objects: .clickable" 
+                      material="color: #FF0000; shader: flat" 
+                      geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.03"
+                      animation__fusing="property: scale; startEvents: fusing; from: 1 1 1; to: 0.1 0.1 0.1; dur: 2000; easing: linear"
+                      animation__mouseleave="property: scale; startEvents: mouseleave; to: 1 1 1; dur: 200">
+            </a-cursor>
+        </a-entity>
+        
+        <a-grid material="color: #331100"></a-grid>
+
+        <a-entity id="kuil-model-entity" 
+                  class="clickable" 
+                  gltf-model="assets/model.glb" 
+                  position="0 0.2 -2.5"
+                  scale="5 5 5"
+                  animation__click="property: rotation; from: 0 0 0; to: 0 360 0; dur: 2000; easing: easeInOutQuad; startEvents: click">
+            
+            <a-text value="Model Batu Vulkanik Mini" position="0 80 0" scale="4 4 4" align="center" side="double"></a-text>
+        </a-entity>
+
+        <a-link href="scene2.html" 
+                title="Kembali ke Panorama" 
+                position="0 1.5 5.5" 
+                rotation="0 180 0"
+                scale="0.35 0.35 0.35" 
+                class="clickable">
+        </a-link>
+
+    </a-scene>
+</body>
+</html>

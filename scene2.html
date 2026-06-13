@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Scene 2 - Panorama Kawah 360°</title>
+    <script src="js/aframe.min.js"></script>
+    <script src="js/components.js"></script>
+</head>
+<body>
+    <a-scene>
+        <a-assets>
+            <img id="panorama-vulkanik" src="assets/panorama.jpg">
+        </a-assets>
+
+        <a-sky src="#panorama-vulkanik"></a-sky>
+
+        <a-entity camera look-controls position="0 1.6 0">
+            <a-cursor fuse="true" 
+                      fuse-timeout="2000" 
+                      raycaster="objects: .clickable" 
+                      material="color: #FFFF00; shader: flat" 
+                      geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.03"
+                      animation__fusing="property: scale; startEvents: fusing; from: 1 1 1; to: 0.1 0.1 0.1; dur: 2000; easing: linear"
+                      animation__mouseleave="property: scale; startEvents: mouseleave; to: 1 1 1; dur: 200">
+            </a-cursor>
+        </a-entity>
+
+        <a-sphere position="-3 1.5 -3" radius="0.2" color="#FF4500" class="clickable" hotspot-handler="targetPanel: #info-a">
+            <a-text value="Hotspot A: Kawah Aktif" align="center" position="0 0.4 0" scale="0.6 0.6 0.6" side="double"></a-text>
+        </a-sphere>
+        <a-plane id="info-a" position="-3 2.3 -2.8" width="1.6" height="0.6" color="#222" visible="false">
+            <a-text value="Zona kawah utama yang mengeluarkan gas sulfur bertekanan tinggi." align="center" width="1.4" position="0 0 0.01"></a-text>
+        </a-plane>
+
+        <a-sphere position="3 1.2 -2" radius="0.2" color="#FF4500" class="clickable" hotspot-handler="targetPanel: #info-b">
+            <a-text value="Hotspot B: Aliran Lava" align="center" position="0 0.4 0" scale="0.6 0.6 0.6" side="double"></a-text>
+        </a-sphere>
+        <a-plane id="info-b" position="3 2.0 -1.8" width="1.6" height="0.6" color="#222" visible="false">
+            <a-text value="Aliran magma cair pijar bersuhu mencapai 1200 derajat Celsius." align="center" width="1.4" position="0 0 0.01"></a-text>
+        </a-plane>
+
+        <a-sphere position="-2 1 -3.5" radius="0.2" color="#FF4500" class="clickable" hotspot-handler="targetPanel: #info-c">
+            <a-text value="Hotspot C: Bebatuan Obsidian" align="center" position="0 0.4 0" scale="0.6 0.6 0.6" side="double"></a-text>
+        </a-sphere>
+        <a-plane id="info-c" position="-2 1.8 -3.3" width="1.6" height="0.6" color="#222" visible="false">
+            <a-text value="Batuan kaca alami hasil dari pembekuan lava yang sangat cepat." align="center" width="1.4" position="0 0 0.01"></a-text>
+        </a-plane>
+
+        <a-sphere position="0.5 1.8 -4" radius="0.2" color="#00FFFF" class="clickable" hotspot-handler="targetPanel: #info-d">
+            <a-text value="Hotspot 4: Geyser Uap Panas" align="center" position="0 0.4 0" scale="0.6 0.6 0.6" side="double"></a-text>
+        </a-sphere>
+        <a-plane id="info-d" position="0.5 2.6 -3.8" width="1.6" height="0.6" color="#111" visible="false">
+            <a-text value="Semburan uap geotermal hasil interaksi air tanah dengan magma." align="center" width="1.4" position="0 0 0.01"></a-text>
+        </a-plane>
+
+        <a-link href="index.html" 
+                title="Kembali ke Basecamp" 
+                position="-4.5 1.5 -3" 
+                scale="0.3 0.3 0.3" 
+                class="clickable">
+        </a-link>
+
+        <a-link href="scene3-model.html" 
+                title="Laboratorium 3D" 
+                position="4.5 1.5 -3" 
+                scale="0.3 0.3 0.3" 
+                class="clickable">
+        </a-link>
+
+    </a-scene>
+</body>
+</html>
